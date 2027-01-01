@@ -1,0 +1,1463 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Absolute separability with four spectral deficits}}
+\title{Absolute separability with four spectral deficits}
+\author{\small Preprint}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $1\ge s_1\ge\cdots\ge s_k\ge0$ be the deficits of $k$ eigenvalues
+from a common background of one. We prove that absolute positivity
+under partial transpose implies absolute separability in every finite
+bipartite dimension for $k=4$ and $s_2^2+s_3^2+s_4^2\le1/4$.
+The same bound on the sum of squares after the first deficit holds
+whenever $k$ does not exceed the smaller local dimension.
+For arbitrary $k$ we obtain the bound $1/6$.
+The proof compares two compressions of a block-positive operator.
+In the four-deficit case a further compression retains the three
+spectral test directions and bounds the number of negative eigenvalues
+independently of the larger local dimension.
+\end{abstract}
+
+\section*{Introduction and main result}
+A positive operator is absolutely separable (AS) if every unitary
+conjugate is separable. It is absolutely PPT (APPT) if every unitary
+conjugate has positive partial transpose.
+The unitaries act on the full bipartite space.
+The spectral characterization of APPT is due to Hildebrand~\cite{hil}.
+Johnston~\cite{john} proved equivalence with AS when one local factor
+is a qubit. The case of two exceptional eigenvalues and the stability
+of absolute separability under changes of the spectrum are treated
+in~\cite{spc}. Here we measure the combined size of all deficits
+except the largest one.
+
+\medskip
+\noindent\textbf{Four-deficit theorem.}
+\emph{Let $mn\ge4$ and let $x_1,\ldots,x_4$ be orthonormal in
+$\mathbb C^m\otimes\mathbb C^n$. If $1\ge s_1\ge\cdots\ge s_4\ge0$
+and $s_2^2+s_3^2+s_4^2\le1/4$, then}
+\[
+ I-\sum_{i=1}^4s_ix_ix_i^* \text{ is AS}
+ \quad\Longleftrightarrow\quad
+ I-\sum_{i=1}^4s_ix_ix_i^* \text{ is APPT}.
+\]
+The case where the smaller local dimension is three is Theorem~\ref{four}.
+Theorem~\ref{main} covers dimensions at least four on both sides.
+The result concerns a sufficient range for equivalence. Within that
+range APPT remains a separate spectral requirement.
+
+We use unnormalized operators throughout. Dividing by a positive
+trace preserves both properties.
+Write $P_v=vv^*$, allowing nonunit $v$. Separability means membership in the cone
+of finite sums of positive product operators. This cone is closed
+because its trace-one section is the convex hull of a compact set. Eigenvalues of witnesses are ordered
+decreasingly. We use $\Gamma$ for second-factor transpose.
+\paragraph{Proof strategy.}
+We test the spectrum against block-positive matrices. Sections 1 and 2
+control their compressions orthogonal to a leading eigenvector.
+Section 3 compares the witness near a maximizing product vector
+with a partial transpose of a pure state. Sections 4 and 5 connect
+the two estimates. Section 6 strengthens the local comparison, and
+Section 7 uses the trace of the spectral test to finish the proof.
+Sections 8 and 9 give two further criteria involving only eigenvalues.
+\paragraph{A general bound.}
+\begin{theorem}\label{main}
+Let $2\le k\le mn$, and let $x_1,\ldots,x_k$ be orthonormal
+in $\C^m\otimes\C^n$. Suppose $1\ge s_1\ge\cdots\ge s_k\ge0$ and
+\[
+  T=\left(\sum_{j=2}^k s_j^2\right)^{1/2}\le 1/2 .
+\]
+When $k>\min(m,n)$ assume at least one of
+\[
+ 1-s_1\ge T^2/4,\qquad T\le\min\left\{.45,\frac{1+(5/2)(1-s_1)}{\sqrt6}\right\} .
+\] Then $I-\sum_{j=1}^k s_j P_{x_j}$ is AS if and only if it is APPT.
+For $k=3$ the conclusion holds in every dimension admitting the triple.
+\end{theorem}
+The extra qubit case follows from Johnston's spectral theorem
+\cite{john}, and a trivial factor is immediate.
+The implication from AS to APPT follows from positivity of the partial
+transpose of each positive product. For the converse
+we use the following condition, necessary for APPT when $k\le\min(m,n)$, and assumed separately for larger $k$ in the first part of the proof
+\begin{equation}\label{star}
+ 1-s_1\ge T^2/4 .
+\end{equation}
+Indeed for $k\le\min(m,n)$ choose the orbit frame $00$ followed by
+$(0j+j0)/\sqrt2$ for $1\le j<k$. The partially transposed
+matrix on the matched slots has first diagonal $1-s_1$,
+remaining diagonal one and only star couplings $-s_{j+1}/2$.
+Take the Schur complement.
+
+For instance $(s_1,s_2,s_3)=(15/16,\sqrt3/4,1/4)$ has $T^2=1/4$
+and saturates \eqref{star}. It is APPT for $m,n\ge3$.
+For decreasing Schmidt coefficients $p,q,r,\ldots$ of a unit
+vector the top three eigenvalues of its partially transposed
+projector are $p^2,pq,\max(q^2,pr)$. By trace rearrangement it
+suffices that $(1-s_1)p^2+q^2+r^2\ge s_2pq+s_3\max(q^2,pr)$.
+Complete squares using $4(1-s_1)=T^2=s_2^2/(1-s_3)$.
+Thus both quadratic constraints are tight.
+
+The dual cone of the closed separable cone consists of block-positive
+matrices, i.e., Hermitian forms nonnegative on products. We use the
+dual Gurvits--Barnum ball $\|W\|_F\le\tr W$ for such matrices
+\cite{gb}. All decimals are exact.
+\section{Two estimates on product vectors}
+We identify the tensor product with the space of coefficient
+matrices in orthonormal local bases. Indices start at zero and
+$ij$ denotes $|i\rangle\otimes|j\rangle$ for basis labels.
+Use the orthogonal sectors $00,H,V,K$, where $H$ contains slots
+$0j$, $V$ contains $i0$, and $K$ contains $ij$ for $i,j>0$.
+We identify the two arms with their nonzero-index local spaces.
+Write $ij=i\otimes j$ also for arbitrary vectors in these spaces.
+For positive semidefinite $A,D$ on $H,V$, put
+$A_j=j^*Aj$, $D_i=i^*Di$, $h=\tr A+\tr D$.
+For maps $L_H:K\to H$, $L_V:K\to V$, let
+$l=j^*L_H(ij)$, $r=i^*L_V(ij)$ and let $L$ stack the two maps.
+\begin{lemma}\label{joint}
+Suppose that for each $i,j$ there are $m\ge0$ and real $q$
+depending on $i,j$. For every $p,v\ge0$ with $pv=m$ assume
+there is a nonnegative trigonometric polynomial of degree at
+most two, of mean $q+p^2 A_j+v^2D_i$, whose first Fourier
+coefficient has modulus at least $\big|p|l|-v|r|\big|$.
+Then $F_{ij}=q+2m\sqrt{A_jD_i}\ge0$ and
+\[
+ |l|^2\le2 A_j F_{ij},\qquad |r|^2\le2 D_i F_{ij}.
+\]
+If $F_{ij}\le (ij)^*Z(ij)$ for a Hermitian $Z$ on $K$ then
+$\|L\|_F^2\le2h\tr Z$.
+\end{lemma}
+\begin{proof}
+The minimum mean (or infimum) gives the first assertion.
+The first coefficient has modulus at most the mean divided by
+$\sqrt2$: center the phase at the negative peak of the first
+harmonic and average the values at offsets $\pm\pi/4$.
+Assume $A_j,D_i>0$, increasing them by a common positive
+number and passing to the limit if needed.
+If $|l|/\sqrt{A_j}\ge |r|/\sqrt{D_i}$, choose the magnitudes
+so $p\sqrt{A_j}-v\sqrt{D_i}=w>0$ and $pv=m$.
+Thus $w|l|/\sqrt{A_j}\le(F_{ij}+w^2)/\sqrt2$.
+Minimize after division by $w$. Reverse roles for the other
+ordering. This includes $m=0$.
+
+For each fixed unit $i$ define $N_i j=L_H(ij)$ and
+$Z_i$ by $j^*Z_i j=(ij)^*Z(ij)$. Then $Z_i\succeq0$.
+Write $N_i=U|N_i|$ with $U$ unitary, extending the polar
+isometry on the kernel if necessary. In an orthonormal eigenbasis
+$(e_s)$ of $U$,
+\[
+ \|N_i\|_F\le\tr |N_i|=\sum_s|e_s^*N_i e_s|
+ \le \sqrt{2(\tr A)(\tr Z_i)} .
+\]
+The equality holds since the action of $U$ on each
+eigenvector is a scalar phase. The last step uses the directional
+estimate and Cauchy--Schwarz. Square and sum over an orthonormal
+basis of $i$, then repeat for the other arm and add.
+\end{proof}
+
+Here is a useful application. For a vector $M\in K$ put
+$m=|\langle M,ij\rangle|$, or $m=|\langle M,i\bar j\rangle|$.
+Write $P=P_M$ or $P_M^\Gamma$ accordingly. Then
+$2m\sqrt{A_jD_i}$ is majorized on products by
+$\lambda P+\lambda^{-1}D\otimes A$ for every $\lambda>0$.
+This retains the directional dependence of both arm diagonals.
+
+\begin{lemma}\label{adapt}
+For $M,C\in K$ there is an orthonormal basis $\mathcal B$ of
+products $ij$ such that
+\[
+ \sum_{ij\in\mathcal B}|\langle M,ij\rangle|\,|\langle C,i\bar j\rangle|
+ =\|M\|\|C\|.
+\]
+\end{lemma}
+\begin{proof}
+We may normalize both vectors, the zero case being immediate.
+The difference of their first reduced matrices has trace zero.
+Choose an orthonormal basis of $i$ with zero diagonal for this
+difference: take the discrete Fourier basis relative to an
+eigenbasis. Thus for each $i$ the two conditional vectors
+$M_i=(\langle i|\otimes I)M$ and $C_i=(\langle i|\otimes I)C$
+have equal norm. Now choose a basis of $j$ separately for each
+$i$ with zero diagonal for $P_{M_i}-P_{\overline{C_i}}$, by
+the same construction. This includes vanishing slices.
+Since $|\langle C_i,\bar j\rangle|=|\langle\overline{C_i},j\rangle|$,
+the two absolute amplitudes agree termwise. The products form
+an orthonormal basis, so the sum is one after normalization.
+Both $ij$ and $i\bar j$ range over orthonormal bases, and
+$\sum_{\mathcal B} A_jD_i=(\tr A)(\tr D)$ even though the
+second basis can vary.
+\end{proof}
+
+\section{A positive-part estimate on a hyperplane}
+For nonnegative $A,B$ define
+\[
+ f(A,B)=
+ \begin{cases}A+B,&A\ge B,\\
+ (A+B)/2+\sqrt{AB},&A<B.
+ \end{cases}
+\]
+This is increasing in both variables. Suppose a Hermitian matrix
+in two blocks has diagonal blocks with positive parts of combined
+squared Frobenius norm at most $A$ and off-diagonal block of
+squared norm at most $B/2$. Its positive part has squared
+Frobenius norm at most $f(A,B)$. Indeed test against positive
+semidefinite matrices $Y$ of Frobenius norm one. For such a test
+\[
+ \|Y_{12}\|_F^2\le\|Y_{11}\|_F\|Y_{22}\|_F
+\]
+by Gram factorization and trace Cauchy--Schwarz. Thus
+$v=\sqrt2\|Y_{12}\|_F\le1/\sqrt2$. Each pairing is at most
+$\sqrt A\sqrt{1-v^2}+\sqrt B\,v$, whose squared maximum is
+$f(A,B)$. Take $Y$ proportional to the positive part if nonzero.
+
+
+For $r\ge1$ we also have $f(A,B)\le(1+r)(A+B/r)/2$
+by the arithmetic-geometric mean when $A<B$, and by
+$(r-1)(A-B/r)\ge0$ otherwise.
+
+\begin{lemma}\label{loc}
+Let $R$ be Hermitian of trace one, killing a unit vector $x$,
+nonnegative on products orthogonal to $x$. Put
+$p=\|R_+\|_F$ and let $a$ be the largest squared Schmidt coefficient.
+Suppose $x$ is not product. If $\widehat W=\Lambda P_x+R$
+is block-positive, $\Lambda\ge2$, and
+\[
+ p^2>\max(2.25^2,3.9+.578\Lambda),
+\]
+then $a>.91$. In that case, using the first Schmidt product $00$
+and writing $h$ for the arm trace, $\xi=2\sqrt{(\tr A)(\tr D)}$
+and $c$ for the Frobenius norm of the arm cross block, we have
+\begin{equation}\label{cost}
+ h\le1/.70,\quad R_{00,00}\ge-(1-a),\quad
+ p^2\le f(h^2-\xi^2/2,2c^2)+1.95 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use Schmidt coefficients $\sqrt{a_i}$ on the matched slots $ii$.
+We first bound the unmatched trace. Write $H_*$ for the total of the
+diagonal entries outside the matched slots, and $h_i$ for the
+portion in row or column $i$. Each unmatched entry is nonnegative.
+For $i<j$ among matched slots, put
+$v_{ij}=\sqrt{a_j}|ii\rangle-\sqrt{a_i}|jj\rangle$.
+Add entries at $ij,ji$ of product $-\sqrt{a_i a_j}$, making a
+product vector orthogonal to $x$. Average opposite phases of the
+two entries and optimize their magnitude ratio to obtain
+\[
+ v_{ij}^*Rv_{ij}\ge-2\sqrt{a_i a_j R_{ij,ij}R_{ji,ji}}.
+\]
+Zero entries follow by a limit. Here matched slots are exactly those with positive Schmidt weight.
+The sum of $P_{v_{ij}}$ equals
+the projection onto the matched slots minus $P_x$. Thus
+$\tr R\ge H_*/2$ since $\sqrt{a_i a_j}\le1/2$.
+We may now use any matched slot
+$i$ with $a_i>0$ as pivot. Denote its diagonal entry of $R$ by
+$r_i$ and its row and column cost by $h_i$ as above.
+Relabel this pivot $00$, put $x=\sqrt a(00+M)$ and
+$m_0=\|M\|=\sqrt{(1-a)/a}$. Use the notation of Section 1.
+Let $S$ delete the $00$ coordinate, $T$ reinsert the unique
+entry making a vector orthogonal to $x$, and $\Pi=I-P_x$.
+Then $TS$ is the identity on $x^\perp$ and $TS\Pi=\Pi$ everywhere.
+Set $R'=T^*RT$ and write
+\[
+ R'=\begin{pmatrix} A&C_{\rm arm}&L_H\\
+ C_{\rm arm}^*&D&L_V\\L_H^*&L_V^*&Q\end{pmatrix}.
+\]
+Thus $R=\Pi S^*R'S\Pi$, $\|R\|_F\le\|R'\|_F$ and
+$1=h+\tr[(I-aP_M)Q]$. The two arms consist of products
+orthogonal to $x$, so $A,D\succeq0$. Define $C$ by
+$j^*C_{\rm arm}i=\langle C,i\bar j\rangle$ with
+$\|C\|=\|C_{\rm arm}\|_F$.
+
+Test $(\alpha|0\rangle+i)\otimes(\beta|0\rangle+j)$ with
+$\alpha\beta=-\langle M,ij\rangle$. The deleted vector has
+coordinates $(\alpha j,\beta i,ij)$. Vary the opposite phases
+at fixed magnitudes $p,v$ with $pv=m=|\langle M,ij\rangle|$.
+The mean is $Q_{ij}+p^2A_j+v^2D_i$, where $Q_{ij}=(ij)^*Q(ij)$.
+The first harmonic comes from $2\operatorname{Re}(\bar\alpha l+\bar\beta r)$,
+so the reverse triangle inequality gives the coefficient bound in
+Lemma~\ref{joint}. The second harmonic comes from
+$\bar\alpha\beta j^* C_{\rm arm}i$.
+Averaging opposite signs and minimizing the phase and magnitudes gives
+\[
+ F_{ij}=Q_{ij}+2m\sqrt{A_jD_i}\ge2m|\langle C,i\bar j\rangle| .
+\]
+For $m=0$ vary the nonzero arm phase alone.
+
+Let $Y=\lambda P_M+\lambda^{-1}D\otimes A$, $Z=Q+Y$,
+where $\lambda>0$ is free. Put $G=I-aP_M$, $z=\tr Z$.
+Then $Z$ is block-positive and
+\[
+ \|L\|_F^2\le2h\tr Z,\qquad
+ 2\|C\|^2\le .5(\tr Z)^2/m_0^2
+\]
+by Lemma~\ref{joint} and by summing
+$(ij)^*Z(ij)\ge 2m|\langle C,i\bar j\rangle|$ over the basis
+of Lemma~\ref{adapt}.
+
+The coordinates induced on $x^\perp$ by polar decomposition
+of $S\Pi$ have arm blocks unchanged, coupling $LG^{1/2}$ and
+interior $G^{1/2}QG^{1/2}$, since $S\Pi S^*=I_{\rm arms}\oplus G$.
+Replacing $Q$ by $Z$ can only increase the positive-part norm.
+Set $\xi=2\sqrt{(\tr A)(\tr D)}\le h$. The two squared
+diagonal arm norms sum to at most $h^2-\xi^2/2$.
+Applying the two-block estimate twice gives
+\begin{equation}\label{two}
+ \|R_+\|_F^2\le f\left(f(h^2-\xi^2/2,.5z^2/m_0^2)
+  +\|G^{1/2}ZG^{1/2}\|_F^2,\,4hz\right).
+\end{equation}
+
+\paragraph{No dominant coordinate.}
+Suppose $\max a_i\le.68$. Choose $\lambda=\xi/(2m_0)$
+for each pivot, with $Y=0$ if $\xi=0$. Then $\tr Y=m_0\xi$.
+The identity $R=\Pi S^*R'S\Pi$ gives $r_i=a^2 M^*QM$ since
+$S\Pi|00\rangle=-aM$. Consequently
+\[
+ \tr Q=1-h+r_i/a,\quad
+ z'=z+m_0(h-\xi),\quad a(z'+h)=a+r_i+\sqrt{a(1-a)}h .
+\]
+Put $\sigma(a)=1+1/(2a)-m_0=1+(m_0-1)^2/2$.
+Summing the last identity with this extra cost, using
+$\sum_i r_i=1-H_*$ and $\sum_i h_i\le2H_*$, gives
+$\sum_i a_i(z'_i+\sigma(a_i)h_i)=2-H_*+\sum_i h_i/2\le2$.
+Choose a pivot with $z'+\sigma(a)h\le2$.
+Here $\|G^{1/2}ZG^{1/2}\|_F\le z$.
+\paragraph{A dominant coordinate.}
+Otherwise choose the largest weight and $\lambda=\xi/(2m_0\sqrt a)$,
+with the same convention at zero. Since
+$\tr(P_M Z)\le m_0^2\tr Z$ by the dual ball,
+\[
+ az\le\tr(GZ)\le1-h+\lambda a m_0^2+\xi^2/(4\lambda)
+ =1-h+\sqrt{1-a}\,\xi .
+\]
+Put $d=1-(1-\sqrt{1-a})h$. For $v=M/m_0$,
+$z=\tr Z$, $q=v^*Zv$, the dual ball gives
+\begin{align*}
+ \|G^{1/2}ZG^{1/2}\|_F^2
+ &=\|Z\|_F^2-2(1-a)\|Zv\|^2+(1-a)^2q^2\\
+ &\le z^2-(1-a^2)q^2
+ \le\frac{1+a}{2a}\big[z-(1-a)q\big]^2
+ \le\frac{1+a}{2a}d^2 .
+\end{align*}
+The penultimate difference is $(1-a)[z-(1+a)q]^2/(2a)$.
+Since $a\tr Z\le d$ we also have
+$\|L\|_F^2\le2hd/a$ and $2\|C\|^2\le.5d^2/[a(1-a)]$.
+
+
+\paragraph{A sharper interior bound at the averaged pivot.}
+Retain the first part of $Y$. Set $v=M/m_0$,
+$\mu=m_0\xi/2$, $q=v^*Zv$, $K_a=(1+a)/(1-a)$.
+The interior is dominated by $G^{1/2}(Z-\mu P_v)G^{1/2}$.
+Its squared positive-part norm is thus at most
+\begin{align*}
+ J_0&=z^2-(1-a^2)q^2-2a^2\mu q+a^2\mu^2\\
+ &=z^2-K_a\left[(1-a)q+\frac{a^2\mu}{1+a}\right]^2
+   +\frac{a^2\mu^2}{1-a^2}.
+\end{align*}
+Indeed expand the squared Frobenius norm as above.
+For this pivot $\lambda=\xi/(2m_0)$, so
+$\tr(GY)\le a\mu+\mu$. Since $z-(1-a)q=\tr(GZ)\le1-h+(1+a)\mu$,
+the bracket is at least $z-d'$ with
+$d'=1-h+(1+2a)\mu/(1+a)$.
+For $0\le u\le1$ and any $D\ge\max(0,d')$ we have
+\[
+ z^2-K_a(z-D)_+^2\le
+ uz^2+\frac{(1-u)K_a}{K_a-1+u}D^2
+\]
+by completing the square. The last coefficient decreases with $a$.
+
+\paragraph{Two estimates for the same coupling.}
+The interior compression of $\widehat W$ in the original
+product coordinates is denoted by $K$ with trace $k_0$.
+The coupling from the interior to the arms is $LG$ by
+$R=\Pi S^*R'S\Pi$ and the absence of arms in $x$.
+Restrict to $H\oplus K_{\rm space}$ (the full slice with second
+index nonzero). Block positivity gives
+$|j^*L_H G(ij)|^2\le A_j(ij)^*K(ij)$ by testing
+$(\alpha|0\rangle+i)\otimes j$. Applying the polar-basis
+argument of Lemma~\ref{joint} without its factor two, then
+repeating on the other slice, gives $\|LG\|_F^2\le h k_0$.
+Since $G$ has eigenvalues in $\{a,1\}$,
+\begin{equation}\label{bridge}
+ (1+a)\|LG^{1/2}\|_F^2
+ =a\|L\|_F^2+\|LG\|_F^2
+ \le h(2az+k_0).
+\end{equation}
+Here $K_{\rm space}$ designates the interior vector space to
+distinguish it from the compressed matrix $K$.
+In \eqref{two} the outer second argument can therefore be
+replaced by $2h\min(2z,(2az+k_0)/(1+a))$.
+
+\paragraph{Excluding maximum weight at most $.68$.}
+Use the averaged pivot and define $I=(1+i)/2$, $B=(1+j)/2$,
+with $i,j\ge1$ used respectively in the inner and outer
+linear bounds for $f$. In each row $l\le a\le r$, set
+$z_*=2-sh\ge z'$ where $s\le\min_{[l,r]}\sigma$.
+For $a\le.25$ take $s=1.267$, $i=1.9$, $j=1$.
+The original coupling bound gives
+\[
+ p^2\le1.45(h^2/2+z_*^2/(6i))+z_*^2+4hz_*<2.25^2
+\]
+by the quadratic maximum. Here and below we may replace
+$\xi$ by $h$ and $z$ by $z'$ together in the original bound:
+$4hm_0(h-\xi)/j$ covers the arm cost $Ih(h-\xi)$ since
+$(1+i)j\le8\sqrt{(1-r)/r}$.
+
+For the remaining rows bound the squared interior positive-part
+norm by $J=z_*^2$ when $u=1$, and otherwise by
+\[
+ J=uz_*^2+\frac{(1-u)K_l}{K_l-1+u}(1-h+Dh)^2
+ +\frac{rh^2}{4(1+r)},\qquad K_l=(1+l)/(1-l).
+\]
+Here $D\ge(1+2l)\sqrt{(1-l)/l}/[2(1+l)]$ bounds the decreasing
+coefficient in $d'$, and $D\ge1/2$ ensures $1-h+Dh\ge0$.
+
+Write $\gamma(a)=\sqrt{a(1-a)}/(1+a)$, so
+$P\le\gamma(a)\le.354$, checking the lower bound at both endpoints.
+Substitution of $k_0=1-h+(1-a)\Lambda-r_i$ gives
+\begin{align*}
+ \frac{2az+k_0}{1+a}
+ &=1-h+\frac{az'+(1-a)\Lambda}{1+a}
+   +\gamma(a)h-2\gamma(a)(h-\xi)\\
+ &\le V+F\Lambda-2P(h-\xi),\\
+ V&=1-h+lz_* /(1+l)+.354h,\qquad F=(1-l)/(1+l).
+\end{align*}
+Indeed $z_*\le2<2\Lambda$ makes the fraction decreasing in $a$
+after replacing $z'$ by $z_*$.
+Put $E=I(1-4P/(jI))_+^2/2$ and
+$A_0=I(h^2/2+rz_*^2/[2i(1-r)])+J$.
+The two bounds give
+\[
+ p^2\le\min(M,N(\Lambda)),\quad M=B(A_0+4hz_*/j),\quad
+ N(t)=B[A_0+2h(V+Ft)/j+Eh^2].
+\]
+Indeed the remaining arm cost in the second bound, before
+multiplication by $B$, is at most
+$(I-4P/j)h(h-\xi)-I(h-\xi)^2/2\le Eh^2$.
+
+Let $t_*=(2z_*-V-jEh/2)/F$. Then $M=N(t_*)$.
+Subtract $\ell(t)=3.9+.578t$ from the minimum. On $t\ge2$
+the result is bounded above by the larger of
+$N(2)-\ell(2)$ and $M-\ell(t_*)$, by affinity up to the
+crossing and decrease thereafter. This also works when $t_*<2$
+or $h=0$. Both are quadratics in $h$, strictly negative on
+$[0,2/s]$ for the following rational choices.
+\[
+\begin{array}{cc|cccccc}
+l&r&s&D&P&i&j&u\\\hline
+.25&.265&1.221&1.04&.346&1&1.1&1\\
+.265&.28&1.182&1.008&.348&1&1.1&1\\
+.28&.295&1.149&.978&.35&1&1&1\\
+.295&.31&1.12&.95&.352&1&1&1\\
+.31&.33&1.09&.923&.353&1&1&1\\
+.33&.35&1.065&.89&.353&1&1.1&.9\\
+.35&.37&1.046&.859&.352&1&1.2&.7\\
+.37&.39&1.031&.829&.35&1&1.2&.7\\
+.39&.42&1.015&.801&.347&1&1.3&.6\\
+.42&.46&1.003&.762&.341&1&1.4&.4\\
+.46&.52&1&.713&.328&1&1.3&.2\\
+.52&.6&1&.645&.306&1.2&1.2&0\\
+.6&.68&1.016&.562&.277&1.9&1&0
+\end{array}
+\]
+All quadratic checks here and below use the larger endpoint
+value and, for $Ah^2+Bh+C$ with $A<0$, also $C-B^2/(4A)$
+if the vertex lies inside the interval.
+
+\paragraph{Dominant pivot up to $.91$.}
+Use $v_*=1-\eta h\ge d$. The following bounds on $[0,2]$
+restricted to $v_*\ge0$ are below $2.25^2$:
+\[
+ p^2\le B\left[I
+ \left(Hh^2+\frac{v_*^2}{2ir(1-r)}\right)
+ +\frac{1+l}{2l}v_*^2+\frac{4hv_*}{jl}\right].
+\]
+In the first row $H=1/2$ is valid because raising $\xi$ to $h$
+in $z\le(1-h+\sqrt{1-a}\xi)/a$ pays the arm cost as above:
+$(1+i)jr\le8\sqrt{1-r}$. Elsewhere simply drop the correction.
+\[
+\begin{array}{cc|cccc|c}
+l&r&\eta&i&j&H&\text{bound}\\\hline
+.68&.75&.434&1.3&1.4&.5&4.93\\
+.75&.85&.50&1.3&1&1&4.98\\
+.85&.90&.612&2.6&1&1&4.94\\
+.90&.91&.683&3.6&1&1&4.96
+\end{array}
+\]
+Finally for $a>.91$, $v_*=1-.70h\ge d\ge0$, and
+$z^2+4hz\le(v_*/.91)^2+4hv_*/.91<1.95$ by the quadratic maximum.
+Use the actual arm coupling in \eqref{two} to get \eqref{cost},
+noting also $\tr Y\le h(1+a)\sqrt{1-a}/(2a)\le .70h$,
+$\|Q\|_F\le z+\tr Y\le1/a$, and $r_i=a^2 M^*QM$.
+\end{proof}
+
+
+\section{Spectral estimates near a maximizing product}
+Assume APPT and $T\le1/2$.
+Let $W$ be block-positive with maximum unit product expectation
+one and $\tr W\le1.28$. For the nonnegative tail theorem
+we impose the stronger $\tr W\le1.22$ starting at the joint estimate. We first derive the estimates common to both trace ranges. In this section $h$ again denotes the arm trace.
+Take $00$ maximizing. Its couplings to both arms vanish by
+stationarity. Write on $00\oplus(H\oplus V)\oplus K$
+\[
+ W=\begin{pmatrix}1&0&B^*\\0&U&L\\B&L^*&Q\end{pmatrix}.
+\]
+Let $A,D$ be the diagonal blocks of $U$, hence positive semidefinite,
+and define $C$ by the arm cross block as in Lemma~\ref{loc}.
+Thus $J=P_{00+C}^\Gamma-P_{00}$ has the same arm cross block
+as $W$. Put $b=\|B\|$, $c=\|C\|$, $g=b+c$, and
+$\Delta=h+\tr Q-b^2-c^2$. In particular $h\le.28$ since $Q$
+is block-positive.
+\par Write $B'=|\langle B,ij\rangle|$, $C'=|\langle C,i\bar j\rangle|$.
+This time we test all products with arbitrary $\alpha,\beta$.
+Choose the sum and difference of phases to make both terms
+from $B,C$ negative and average simultaneous signs. Minimize
+the diagonal arm cost at fixed $|\alpha\beta|=B'+C'$ to get
+\[
+ Q_{ij}+2(B'+C')\sqrt{A_jD_i}\ge(B'+C')^2 .
+\]
+Sum over the product basis of Lemma~\ref{adapt} for $B,C$.
+The right side sums to $g^2$. The added term sums to at most
+$gh$ by Cauchy--Schwarz, since $\sum A_jD_i\le h^2/4$.
+Thus $g^2\le\tr Q+gh\le .28-(1-g)h$.
+Initially $g^2\le2(b^2+c^2)\le1.28^2-1<1$ by the dual ball.
+Consequently $g\le\sqrt{.28}<.53$ and
+\begin{equation}\label{gap}
+ \Delta\ge(1-g)h+2bc\ge .47h+2bc.
+\end{equation}
+In fact, minimizing over $|\alpha\beta|$ as well gives
+$B'+C'\le\sqrt{Q_{ij}}+\sqrt{A_jD_i}$. To see this, the
+quadratic $t^2-2t(B'+C'-\sqrt{A_jD_i})+Q_{ij}$ is nonnegative
+for all $t\ge0$. The same basis and the triangle inequality
+therefore give the stronger, independent estimate
+\[
+ b+c\le\sqrt{\tr Q}+\sqrt{(\tr A)(\tr D)}.
+\]
+More generally, for any block-positive matrix and any choice
+of first product coordinate with diagonal entry $d_0$, one has
+\[
+ \boxed{\ b+c\le\sqrt{d_0\tr Q}+\sqrt{(\tr A)(\tr D)}\ } .
+\]
+Indeed the couplings between $00$ and the arms disappear under
+the simultaneous sign average, just as the couplings to $K$
+from the arms do. The leading coefficient of the quadratic is
+now $d_0$. For $d_0=0$ use the linear inequality for all $t\ge0$.
+The bound is attained, for example, by $P_{00+11}$ and its
+partial transpose. The weaker \eqref{gap} suffices below.
+
+For $Q_0=Q-P_B-P_C^\Gamma$ we have
+$Q_0+\lambda(P_B+P_C^\Gamma)+\lambda^{-1}D\otimes A$
+block-positive for $\lambda=h/(2\sqrt{b^2+c^2})$.
+Indeed the same phase argument at
+$|\alpha\beta|=\sqrt{(B')^2+(C')^2}$ gives the estimate
+with $B'+C'$ replaced on both sides by this square root.
+Denote this block-positive sum by $Z_0$ and put
+$w=\sqrt{b^2+c^2}$. We have $\tr Z_0\le\Delta-h+wh$.
+For the positive part we may drop the two positive subtractions
+in $Q_0=Z_0-\lambda(P_B+P_C^\Gamma)-\lambda^{-1}D\otimes A$.
+The negative part of $P_C^\Gamma$ has Frobenius norm at most
+$c^2/\sqrt2$ by the Schmidt spectrum. Consequently
+\[
+ \|(Q_0)_+\|_F\le\tr Z_0+\lambda c^2/\sqrt2
+ \le\Delta-[1-(1+1/\sqrt8)w]h\le\Delta-.28h .
+\]
+The underlying product inequality holds for every $\lambda>0$
+by $2\sqrt{(B')^2+(C')^2}\sqrt{A_jD_i}
+\le\lambda((B')^2+(C')^2)+A_jD_i/\lambda$.
+All zero denominators in these choices of $\lambda$ are
+understood by limits of the bounds for arbitrary $\lambda>0$.
+
+Now fix the larger of $b,c$ globally. If $b\ge c$ set $P=P_B$
+and $m=B'$; otherwise take $P=P_C^\Gamma$ and $m=C'$.
+Choose $|\alpha\beta|=m$ and fix the phase making that selected
+term $-2m^2$. The remaining phase runs freely, giving the
+polynomial in Lemma~\ref{joint} with $q=Q_{ij}-m^2$.
+The unselected term has frequency two. For $m=0$ only one
+arm need be nonzero. We can take
+$Z=Q-P+\lambda P+\lambda^{-1}D\otimes A$ with
+$\lambda=h/(2\max(b,c))$. Therefore
+
+\[
+ \tr Z\le\Delta+\min(b^2,c^2)-(1-\max(b,c))h.
+\]
+Write $m_*=\max(b,c)$ and $y=\min(b,c)/m_*$ (zero at
+$m_*=0$). From \eqref{gap},
+\[
+ \tr Z\le A_*\Delta-B_*h,\quad
+ A_*=1+y/2,\quad B_*=1-m_*+(y/2)(1-g).
+\]
+Since $m_*=g/(1+y)$ and $y/(1+y)\ge y/2$,
+$B_*\ge1-g+y/2\ge.47+.50y$.
+
+Write $W=P_{00+B}+J+E$ with $E$ zero on $00$ and remaining
+blocks $A\oplus D,L,L^*,Q_0$.
+Using Lemma~\ref{joint}, $\|L\|_F^2\le2h(A_*\Delta-B_*h)$.
+Bounding the positive part against positive tests gives
+\begin{align*}
+ \|E_+\|_F^2&\le h^2+(\Delta-.28h)^2
+   +4h[(1+y/2)\Delta-(.47+.50y)h].
+\end{align*}
+
+\paragraph{Leading eigenvalue.}
+Set $\kappa =\tr Q$, so $h+\kappa \le.28$. Compressing $W$ to $H\oplus K$
+preserves block positivity since this is a full product slice.
+For each unit $i$ the slice gives
+$|j^*L_H(ij)|^2\le A_jQ_{ij}$ by a two-dimensional determinant.
+The same polar-basis argument as in Lemma~\ref{joint}, now
+without the factor two, gives $\|L_H\|_F^2\le\kappa\tr A$.
+The other slice gives $\|L\|_F^2\le\kappa h$.
+For $v=\lambda_1(W)\ge1$ the effective interior block
+$Q+L^*(vI-U)^{-1}L$ has operator norm at most
+\[
+ \kappa+\frac{\kappa h}{1-c-h}\le\kappa+.6h
+ = b^2+c^2+\Delta-.4h
+\]
+since $\|Q\|_{\op}\le\kappa$, $\|U\|_{\op}\le c+h$ and
+$\kappa/(1-c-h)\le(.28-h)/(.47-h)\le.6$.
+Write $D_*=\Delta-.4h\ge2bc$.
+For $v\ge1+b^2$ the Schur equation gives
+$v-1=B^*(vI-Q-L^*(vI-U)^{-1}L)^{-1}B$, whence
+\[
+ v-1-b^2\le b^2\frac{c^2+D_*}{1-c^2-D_*}
+ \le\frac{b^2+bc/2}{.72+b^2}D_*\le .28D_*.
+\]
+Indeed $.72b^2+bc/2\le.72g^2\le.72\cdot.28$.
+This also covers $v<1+b^2$.
+
+\paragraph{Joint estimate.}
+Now assume $\tr W\le1.22$. Thus $g^2\le.22$, $g<.47$,
+$B_*\ge.53+.50y$. In the Schur estimate
+$\kappa/(1-c-h)\le.22/.53<.47$,
+so $D_*=\Delta-.53h\ge2bc$ can replace the earlier choice.
+In particular
+\[
+ v-1-b^2\le\frac{b^2+bc/2}{.78+b^2}D_* .
+\]
+Choose $d,M$ so that $\|(Q_0)_+\|_F\le\Delta-dh$
+and $v-1-b^2\le (M-bc/4)D_*$.
+If $b\ge2c$ take $d=.49,M=.22$.
+Indeed $c^2\le w^2/5$ in the estimate involving $\lambda c^2/\sqrt2$,
+and $.78b^2+bc/2+bc(.78+b^2)/4\le.78g^2$ since $.78+b^2\le1$.
+Otherwise take $d=.36,M=.154$. For $b>0$ put $t=c/b\ge1/2$.
+Using $b^2\le.22/(1+t)^2$ bounds the fraction by
+$.22(1+t/2)/[.78(1+t)^2+.22]$, decreasing and below $.14$
+at $1/2$. Also $bc/4\le g^2/16\le.01375$. The case $b=0$ is immediate.
+
+We claim $MD_*+\|E_+\|_F/2\le\Delta$.
+If $\Delta=0$ both terms vanish. Otherwise set $X=h/\Delta$.
+It suffices to check
+\[
+ [X^2+(1-dX)^2+4X(1+y/2-(.53+.50y)X)]/4
+ \le[1-M(1-.53X)]^2 .
+\]
+Use affinity in $y$, checking $0,1/2$ in the first case and
+$0,1$ in the second. In each instance the difference of right
+and left has positive leading coefficient and negative discriminant.
+
+\paragraph{Compression of the entire tail.}
+Write $J_0$ for the restriction of $J$ to $00^\perp$, and
+$\mu_i$ for its decreasing eigenvalues, retaining negative entries.
+Since $P_{00}+J=P_{00+C}^\Gamma$, its eigenvalues in order are
+$1,\mu_1,\ldots,\mu_{mn-1}$ by the pure partial transpose spectrum
+and $c<1$. Hence APPT tested at $00+C$ gives
+$s_1+\sum_{j=2}^k s_j\mu_{j-1}\le1+c^2$.
+
+Let $V$ be an isometry from $00^\perp$ onto $(00+B)^\perp$.
+For $b>0$ it maps $e=B/b$ to $(e-b\ket{00})/\sqrt{1+b^2}$
+and fixes vectors orthogonal to $e$ in the domain. For $b=0$
+use inclusion. Projecting its output back to $00^\perp$ gives
+$D=I-(1-1/\sqrt{1+b^2})P_e$ for $b>0$ and $I$ otherwise.
+Since $J$ annihilates $00$,
+\[
+ V^*WV=DJ_0D+V^*EV.
+\]
+The row and column along $e$ see only $P_C^\Gamma$, of Frobenius
+norm $c^2$, because $e$ is in the interior. Therefore
+\[
+ \|DJ_0D-J_0\|_F
+ \le 2(1-1/\sqrt{1+b^2})c^2\le b^2c^2 .
+\]
+This follows by expanding $(D-I)J_0D+J_0(D-I)$.
+By compression interlacing, $\lambda_j(W)\le\lambda_{j-1}(V^*WV)$
+for $2\le j\le k$. Using positive tests of spectrum $(s_2,\ldots,s_k,0,\ldots,0)$ and
+$\|V^*E_+V\|_F\le\|E_+\|_F$ yields
+\[
+ \sum_{j=2}^k s_j\lambda_j(W)
+ \le\sum_{j=2}^k s_j\mu_{j-1}+T\|E_+\|_F+Tb^2c^2 .
+\]
+As $T\le1/2$ and $D_*\ge2bc$, the last term is at most
+$(bc/4)D_*$, exactly the reserve in the leading estimate.
+Together these estimates give
+\[
+ \sum_{j=1}^k s_j\lambda_j(W)
+ \le1+b^2+c^2+MD_*+T\|E_+\|_F\le\tr W .
+\]
+
+\section{Localization}
+\begin{proof}[Proof of Theorem~\ref{main} under \eqref{star}]
+If the asserted conclusion fails, separation and trace rearrangement
+give a trace-one block-positive witness $W$ with weighted sum of
+ordered eigenvalues greater than one. The dual ball ensures positive trace before normalization.
+We may assume the top eigenvector is not a product. Indeed,
+first add a sufficiently small positive multiple of the identity
+to obtain strict positivity on unit products while preserving
+strict separation after normalization. Then conjugate by a unitary
+arbitrarily close to the identity taking a chosen top eigenvector
+to an entangled vector. Compactness preserves block positivity,
+and the spectrum is unchanged.
+For this top eigenvector $x$ put $R=W-\lambda_1P_x$, $\delta=\tr R$,
+$r=\|R\|_F$, $r_+=\|R_+\|_F$. The dual ball gives
+$r^2\le2\delta-\delta^2$ and $R$ is nonnegative on products
+orthogonal to $x$.
+
+By \eqref{star} and nonnegativity of weights,
+$\delta+(1-\delta)T^2/4<T r_+\le T\,r$.
+In particular $\delta,T>0$.
+Set $p=r_+/\delta$ and $\Lambda=(1-\delta)/\delta$.
+Since $r^2\le2\delta-\delta^2$,
+\[
+ p>1/T+\Lambda T/4,\quad \Lambda\ge(p^2-1)/2,\quad
+ p>\frac{4-\sqrt{8+T^2}}T>2.25 .
+\]
+The last inequality follows by solving the quadratic and using
+$T\le1/2$. Thus $\Lambda>2$. Moreover $p^2>3.9+.578\Lambda$.
+Indeed if $\Lambda\le16$, then $p>2+\Lambda/8$ and the
+squared bound dominates this affine function by completing the
+square. For $\Lambda>16$, use $p^2>\Lambda$ by AM--GM.
+Lemma~\ref{loc} applied to $R/\delta$ gives $a>.91$.
+
+\paragraph{The eigenvalue equation at a Schmidt coordinate.}
+Consider $\widehat W=W/\delta=\Lambda P_x+R/\delta$ in these
+Schmidt bases. Use $h,c$ from \eqref{cost}, unchanged by the
+term $\Lambda P_x$. Let $d_0,B,K$ be the $00$ diagonal,
+the column from $00$ to the interior, and the interior block
+of $\widehat W$. Write $k_0=\tr K$, $b=\|B\|$.
+For $x=\sqrt a(00+m_0 v)$ with $v$ unit in the interior let
+$q=v^*Kv$. Then $q\le k_0$ by the dual ball on $K$, and
+$q\le\Lambda$ by maximality. The eigenvector equations give
+\[
+ B=m_0(\Lambda I-K)v,\quad
+ d_0=\Lambda-S,\quad k_0=1-h+S,\quad S=m_0^2(\Lambda-q)\ge0.
+\]
+In fact $b^2=S(\Lambda-q)+m_0^2\|(K-qI)v\|^2$. Substitution
+cancels the terms quadratic in the eigenvalue and gives
+\begin{equation}\label{cancel}
+ d_0k_0-b^2=\Lambda(1-h)-S(k_0-q)-m_0^2\|(K-qI)v\|^2
+ \le\Lambda(1-h).
+\end{equation}
+This identity uses only the eigenvector, the normalization
+$\tr\widehat W=1+\Lambda$, and the indicated block definitions.
+The inequality also uses $S\ge0$ and $q\le k_0$.
+By the arbitrary-coordinate estimate of Section 3,
+$b+c\le\sqrt{d_0k_0}+\xi/2$, with $\xi$ as in \eqref{cost}.
+We must have $c>h/2$ since otherwise
+$p^2\le1.5/.70^2+1.95<2.25^2$.
+Put $x_*=c-\xi/2>0$. Then
+\[
+ x_*^2+2bx_*\le\Lambda(1-h),
+\]
+so $h<1$. In \eqref{cost} we must have $2c^2>h^2-\xi^2/2$,
+since otherwise $p^2\le2h^2+1.95$. Thus
+\[
+ p^2\le(c+\sqrt{h^2/2-\xi^2/4})^2+1.95
+ \le(x_*+h)^2+1.95
+\]
+by Cauchy--Schwarz. In particular $x_*>\sqrt{2.25^2-1.95}-1>.76$.
+
+Suppose $W_{00,00}\le1/1.22$. Since $W_{00,00}\ge a-1/(\Lambda+1)$,
+we have $\Lambda<11$ and $p>2+\Lambda/8$.
+Also $S\ge\Lambda-(1+\Lambda)/1.22$, so for $\Lambda\ge4.55$,
+\[
+ b\ge S/m_0\ge[\Lambda-(1+\Lambda)/1.22]/.315
+ \ge .57(\Lambda-4.55).
+\]
+Put $D=\Lambda-.86(\Lambda-4.55)_+$. Since $2(.76)(.57)>.86$,
+$x_*^2\le D(1-h)$.
+For $\Lambda\le4$ we have $x_*+h\le1+\Lambda/4$
+by the tangent bound $\sqrt t\le1+t/4$.
+For $\Lambda\ge4$, $D\ge4$ and
+$x_*+h\le\sqrt D(1-h/2)+h\le\sqrt D$.
+Both conclusions contradict $p>2+\Lambda/8$. Explicitly,
+\[
+ (2+\Lambda/8)^2-1.95>
+ \begin{cases}
+ (1+\Lambda/4)^2&0\le\Lambda\le4,\\
+ D&4\le\Lambda\le11 .
+ \end{cases}
+\]
+Check the endpoints of the first concave difference.
+The second difference decreases up to $4.55$ and increases
+thereafter, and is positive at $4.55$.
+Thus the maximum product expectation exceeds $1/1.22$.
+Normalize by that maximum and apply Section 3, contradicting
+strict separation.
+\end{proof}
+
+\clearpage
+\section{Removing the restriction on the number of deficits}
+\begin{proof}[Proof of Theorem~\ref{main} under the second alternative]
+Pad with zero deficits up to $mn$ if necessary. As in the preceding
+section, take a strict separator of trace one, with an entangled top
+eigenvector. Without using \eqref{star}, we still have
+$\delta+(1-s_1)(1-\delta)<T r_+$. Thus $\delta>0$ by the dual ball,
+and $\Lambda\ge(p^2-1)/2$. Put $e=\min(1-s_1,1/10)$.
+If $p\le\sqrt6$, then
+\[
+ 1<\frac{Tp}{1+e\Lambda}
+ \le \frac{Tp}{1+e(p^2-1)/2}
+ \le \frac{T\sqrt6}{1+5e/2}\le1 .
+\]
+Indeed the middle quotient increases up to $\sqrt6$ since
+$1-7e/2>0$, and $.45\sqrt6<1.25$ handles the cutoff.
+Thus $p^2>6$ and $\Lambda>5/2$.
+
+\paragraph{A bound independent of $\Lambda$.}
+We use only the unconditional estimates in the proof of
+Lemma~\ref{loc}. For clarity, the affine comparison involving
+$\Lambda$ in its hypothesis is not assumed here.
+On the averaged pivot rows take $M$ alone, splitting the last
+row into the following two rows in the same column order:
+\[
+\begin{array}{cc|cccccc}
+l&r&s&D&P&i&j&u\\\hline
+.60&.64&1.016&.562&.277&1.9&1&0\\
+.64&.68&1.031&.522&.277&1.9&1&0
+\end{array}
+\]
+The fourteen respective upper bounds for $M$ on $0\le h\le2/s$,
+by the quadratic maximum rule, are
+\begin{gather*}
+5.24,\ 5.35,\ 5.44,\ 5.55,\ 5.68,\ 5.71,\ 5.64,\\
+5.73,\ 5.78,\ 5.79,\ 5.84,\ 5.89,\ 5.87,\ 5.90 .
+\end{gather*}
+The bounds for $a\le.25$ and the dominant pivot up to $.91$
+are unchanged. Thus $a>.91$ and \eqref{cost} holds.
+The cancellation \eqref{cancel} and the argument preceding the
+product expectation comparison now give $h<1$ and
+\[
+ p^2\le(x_*+h)^2+1.95,\qquad
+ x_*^2+2bx_*\le\Lambda(1-h),\qquad x_*>1,
+\]
+where the last inequality uses $\sqrt{6-1.95}>2$.
+
+If the maximum product expectation is at most $1/1.25$, then
+$S\ge(\Lambda-4)/5$. Thus
+$2bx_*\ge(\Lambda-4)_+$ by $b\ge S/m_0$ and $m_0<.315$.
+Consequently $x_*^2\le4(1-h)$ and
+$x_*+h\le2\sqrt{1-h}+h\le2$. This gives $p^2\le5.95$,
+a contradiction.
+
+\paragraph{Local comparison.}
+Normalize the product maximum to one, so the trace is at most
+$1.25$. Return to the notation at a maximizing product in
+Section 3. Now $g\le1/2$, $B_*\ge.5+.5y$ and
+$\kappa/(1-c-h)\le(.25-h)/(.5-h)\le.5$.
+With $D_*=\Delta-.5h\ge2bc$ the leading estimate becomes
+\[
+ v-1-b^2\le\frac{b^2+bc/2}{.75+b^2}D_*
+ \le(.25-bc/4)D_* .
+\]
+Indeed $.75b^2+bc/2+bc(.75+b^2)/4\le.75g^2$.
+Also $1-(1+1/\sqrt8)g\ge.32$ so that
+$\|(Q_0)_+\|_F\le\Delta-.32h$. These bounds give
+\[
+ .25D_*+.45\|E_+\|_F\le\Delta .
+\]
+For $\Delta=0$ this is immediate. Otherwise $X=h/\Delta\in[0,2]$,
+and it suffices to check
+\[
+ .45^2[X^2+(1-.32X)^2+4X(1+y/2-(.5+.5y)X)]
+ \le (.75+.125X)^2.
+\]
+The right minus the left has positive quadratic coefficient
+and negative discriminant at both $y=0,1$, and is affine in $y$.
+The compression of the entire tail in Section 3 applies unchanged:
+$Tb^2c^2\le bcD_*/4$. The same summation yields
+$\sum_j s_j\lambda_j(W)\le\tr W$, contradicting separation.
+\end{proof}
+
+\paragraph{A strict example.}
+In $3\otimes n$ for $n\ge3$ take four deficits $s=.969$ and
+$t=.23$ repeated three times after the first.
+Here $3t^2=.1587<1/6$ but $4(1-s)=.124<3t^2$.
+For any unit vector with decreasing Schmidt coefficients $p,q,r$,
+the four largest eigenvalues after partial transpose of its projector
+are $p^2,pq,q^2,pr$ up to ordering. The difference between one
+and the maximal weighted pairing is
+\[
+ (1-t)\left(q-\frac{tp}{2(1-t)}\right)^2+
+ (r-tp/2)^2+
+ \left[1-s-\frac{t^2}{4}\left(1+\frac1{1-t}\right)\right]p^2>0 .
+\]
+Thus this spectrum is strictly APPT and violates \eqref{star}.
+For $n=4$ the mean of the eleven larger eigenvalues is $q_0=1-3t/11$,
+and their squared deviation sum $24t^2/11$ exceeds $q_0^2/9$.
+Also $s^2+3t^2>1+(s+3t-1)^2/11$, outside the optimized separable
+ball. The new assertion proves AS in this example.
+For a second example, $s=.962$ and $t=1/4$ satisfy the same strict
+PPT test and violate \eqref{star}. Here $T^2=3/16>1/6$, yet
+$T<.45$ and $6T^2<(1+5(1-s)/2)^2$. This uses the improvement
+depending on the smallest eigenvalue.
+
+\section{A spectral condition without a bound on the number of deficits}
+In this section let $d=1-s_1$ and write
+\[
+ U(t)=\min\{1+2t,\,4.18+.46t,\,6\}.
+\]
+\begin{theorem}\label{curve}
+For any $2\le k\le mn$ and $T\le1/2$, the implication from APPT
+to AS holds if
+\[
+ T^2 U(t)\le (1+dt)^2\quad(t\ge0).
+\]
+Only three quadratic minima need to be checked, with breakpoints
+$159/77$ and $91/23$. The condition includes $T\le1/\sqrt6$.
+\end{theorem}
+\begin{proof}
+Take the strict separator and normalization of Section 4. If the
+largest product expectation is at most $1/1.27$, we claim that
+$p^2\le U(\Lambda)$. The first bound follows from the dual ball.
+The proof in Section 5 that $p^2>6$ forces product maximum greater
+than $1/1.25$ uses no spectral restriction after that strict
+inequality, and gives the third bound.
+
+For the middle bound we can assume $\Lambda\ge2$ by the first.
+Suppose $p^2>4.18+.46\Lambda\ge5.10$.
+In the averaged pivot argument of Section 2 change the affine
+function $\ell(t)$ to $4.18+.46t$. Replace the two rows covering
+$[.31,.35]$ by the following rows in the same column order:
+\[
+\begin{array}{cc|cccccc}
+l&r&s&D&P&i&j&u\\\hline
+.31&.32&1.104&.923&.353&1&1&1\\
+.32&.33&1.09&.907&.353&1&1&1\\
+.33&.34&1.077&.89&.353&1&1.1&.9\\
+.34&.35&1.065&.875&.353&1&1.1&.9
+\end{array}
+\]
+For all fifteen rows the two quadratic maxima
+$N(2)-\ell(2)$ and $M-\ell(t_*)$ on the indicated intervals
+are less than $-.001$ by the same endpoint and vertex rule.
+The other pivot estimates are unchanged. Thus $a>.91$ and
+\eqref{cost} holds. Repeating Section 4 up to the estimate
+$x_*>.76$, we now have $S\ge(.27\Lambda-1)/1.27$.
+Since $b\ge S/m_0$, $m_0<.315$ and $2(.76)(.27)>1.27(.315)$,
+\[
+ 2bx_*\ge(\Lambda-100/27)_+,\qquad
+ x_*^2\le L(1-h),\quad L=\min(\Lambda,100/27).
+\]
+Thus $x_*+h\le1+L/4$ by $\sqrt{u}\le1+u/4$ and $L\le4$.
+But $1.95+(1+L/4)^2<4.18+.46L$ by checking both endpoints
+of $[2,100/27]$, a contradiction. This proves the claim.
+Since strict separation requires $1+d\Lambda<Tp$, the spectral
+condition forces product maximum greater than $1/1.27$.
+
+\paragraph{A local bound up to trace $1.27$.}
+Rescale to product maximum one and use Section 3. Then $g^2\le.27$
+and $g\le.52$. Write $\xi=2\sqrt{(\tr A)(\tr D)}$.
+The product basis used for \eqref{gap} gives
+$g^2\le\tr Q+g\xi$, hence
+\[
+ \Delta\ge h-g\xi+2bc\ge .48h+2bc .
+\]
+For the first inequality use the fixed-magnitude test of Section 3.
+In particular $\xi^2/2\ge(h-\Delta)_+^2/.54$.
+For any $\lambda>0$ the $Z_0$ estimate of Section 3 gives
+\[
+ \|(Q_0)_+\|_F\le\Delta-h+\lambda[b^2+(1+1/\sqrt2)c^2]+h^2/(4\lambda)
+ \ .
+\]
+Minimizing the right side gives $\Delta-h+h w$, where
+$w=\sqrt{b^2+(1+1/\sqrt2)c^2}$. Retain the correction
+$-\xi^2/2$ in the squared norm estimate for $A\oplus D$.
+With $X=h/\Delta$ and $y$ as in Section 3, this yields
+\[
+ \frac{\|E_+\|_F^2}{\Delta^2}\le
+ X^2-\frac{(X-1)_+^2}{.54}+[1-(1-w)X]^2+
+ 4X(1-.48X)+2yX(1-X).
+\]
+Here $\Delta>0$ is understood. At $\Delta=0$, $h=bc=0$ and the
+bounds of Section 3 already suffice.
+
+For $v\ge1+b^2$ use $\kappa/(1-c-h)\le.27/(1-c)$ in the
+leading estimate. The effective interior norm is at most
+$\kappa+.27h/(1-c)\le.27$. Consequently
+\[
+ v-1-b^2\le
+ \frac{b^2}{.73+b^2}\left[\Delta-\left(1-\frac{.27}{1-c}\right)h\right]_+
+ +\frac{bc}{2(.73)}(\Delta-.48h).
+\]
+Indeed apply the Schur bound with denominator at least $.73+b^2$
+to the positive excess of the effective norm over $b^2$, and use
+$2bc\le\Delta-.48h$ for the $b^2c^2$ term. This remains true
+for $v<1+b^2$. The tail compression error in Section 3 is at most
+$(bc/4)(\Delta-.48h)$.
+
+\paragraph{Finite rational check.}
+For $l=i/16$, $r=(i+1)/16$, $0\le i<16$, suppose $l\le y\le r$.
+For $b\ge c$ set $\bar b=.52/(1+l)$, $\bar c=.52r/(1+r)$ and
+$P(t)=1+1.71t^2$. For $b<c$ interchange the two upper bounds and
+use $P(t)=1.71+t^2$. Bound $w$ above by $W$ obtained by rounding
+\[
+ \max_{t=l,r}\sqrt{.27P(t)/(1+t)^2}
+\]
+up to the next multiple of $10^{-5}$. The endpoint bound follows
+by convexity in $t/(1+t)$. Define
+\[
+ M=\frac{\bar b^2}{.73+\bar b^2},\quad
+ A'=1-\frac{.27}{1-\bar c},\quad
+ N=\frac{.27r}{(1+r)^2}\left(\frac{1}{2(.73)}+\frac14\right).
+\]
+Then $M+N<1$ and the leading excess plus compression error divided
+by $\Delta$ is at most $M(1-A'X)_++N(1-.48X)$.
+In the bound on $\|E_+\|_F^2/\Delta^2$ replace $w$ by $W$ and
+$y$ by $r$ for $0\le X\le1$, by $l$ for $1\le X\le1/.48$.
+Call the result $Q(X)$. For $j=0,1$ the two quadratic pieces of
+\[
+ Q(X)-4[1-jM(1-A'X)-N(1-.48X)]^2
+\]
+have maxima below $-.01$ on their respective intervals. These
+128 rational checks use the endpoint and vertex rule of Section 2.
+Both brackets are positive. Taking the smaller bracket proves
+$v-1-b^2+Tb^2c^2+T\|E_+\|_F\le\Delta$.
+The APPT comparison in Section 3 concludes the proof.
+\end{proof}
+
+\paragraph{Example.}
+For $3\otimes n$, $n\ge3$, take the four deficits
+$(.952,.28,.28,.28)$. The strict PPT test in Section 5 holds,
+but $4d=.192<T^2=.2352$ and $T>.45$.
+The quadratic $(1+.048t)^2-.2352(4.18+.46t)$ has negative
+discriminant and positive leading coefficient. Thus
+Theorem~\ref{curve} proves absolute separability.
+
+\paragraph{Limit of the criterion.}
+For the same dimensions let the deficits be $.949$ followed by
+three copies of $a=1/\sqrt{12}$. Here $T=1/2$.
+Since $a<.29$, the strict PPT test in Section 5 follows from
+$(1+1/.71)/12<4(.051)$. Nevertheless at $t=2$ one has
+$T^2 U(2)=5/4>(1+2(.051))^2$. The next section proves absolute separability for this spectrum.
+
+\section{Four deficits on \texorpdfstring{$3\otimes n$}{3 by n systems}}
+\begin{theorem}\label{four}
+Let $n\ge3$, $1\ge s_1\ge s_2\ge s_3\ge s_4\ge0$, and
+$T^2=s_2^2+s_3^2+s_4^2\le1/4$. For any orthonormal four vectors in
+$\mathbb C^3\otimes\mathbb C^n$, the operator
+$I-\sum_{i=1}^4s_iP_{x_i}$ is absolutely separable if and only
+if it is absolutely PPT.
+\end{theorem}
+In particular this includes the endpoint example of Section 6.
+Write $f_{ij}=(|ij\rangle+|ji\rangle)/\sqrt2$ for distinct indices.
+We use a trace estimate on a compression depending on the three
+test vectors. The number of its negative eigenvalues is bounded
+independently of $n$.
+
+\paragraph{Spectral restrictions.}
+Write $d=1-s_1$, $v=s_4$ and $r=v/T$ for $T>0$.
+Assume APPT. By the preceding results we can restrict to
+$T>1/\sqrt6$ and $4d<T^2$. Assign the four deficits to
+$00,f_{01},f_{02},11$ respectively, in that order.
+A Schur complement of the matching block after partial transpose gives
+\[
+ 4d\ge s_2^2/(1-v)+s_3^2
+ \ge (T^2-v^2)(2-v)/(2(1-v)).
+\]
+In particular $v>0$ and $s_2^2<v(1-v)$, so
+$2r>T(1+r^2)$. Hence $.2<r\le1/\sqrt3$, and $r>.25$ if
+$T>.48$, by monotonicity of $2r/(1+r^2)$.
+
+With $\tau=(s_2+s_3+s_4)/T$, we claim that for $1.88\le t\le5$,
+\begin{align}
+ (1+dt)/T&\ge 2+.10t,\label{firstfour}\\
+ (1+dt)/T+.16\tau&\ge 2+.10t+.16(1.73).\label{secondfour}
+\end{align}
+Indeed the lower bound
+\[
+ 1/T+tT(1-r^2)(2-rT)/(8(1-rT))
+\]
+has derivative in $T$ at most $-2$ since $rT<.29$ and
+$5(1+1/.71+.29/.71^2)/8<2$.
+Its value at $1/2$ is $2+t\phi(r)$ with
+$\phi(r)=(1-r^2)(2-r/2)/(8(1-r/2))$.
+This function $\phi$ is concave, by
+$(1-r^2)/(1-r/2)=2r+4-3/(1-r/2)$.
+It exceeds $.10$ at $.2$ and $1/\sqrt3$, hence throughout.
+Also $\tau\ge\sqrt{1-2r^2}+2r$ by minimizing the sum of
+two nonnegative entries with fixed sum of squares and lower bound $r$.
+The excess in \eqref{secondfour} is therefore bounded below by
+\[
+ 1.88(\phi(r)-.10)+.16(\sqrt{1-2r^2}+2r-1.73)+2(.5-T).
+\]
+For $T\le.48$ use $.04$ for the last term and check the endpoints
+$.2,1/\sqrt3$. For $T>.48$ use zero and check $.25,1/\sqrt3$.
+These endpoint bounds are positive and the expression is concave.
+
+\begin{proof}[Proof of Theorem~\ref{four}]
+Suppose strict separation holds. Use the notation of Section 4,
+and normalize the residual by its trace, writing $R$ for this
+trace-one operator throughout this proof. By Section 6 the product
+maximum of the original trace-one witness is at most $1/1.27$,
+so $p^2\le6$ and $p^2\le1+2\Lambda$. Also
+$p>(1+d\Lambda)/T$.
+If $\Lambda\le1.88$, the proof of \eqref{firstfour} still gives
+$p>2+.10\Lambda$, contradicting $p^2\le1+2\Lambda$ by checking
+the decreasing difference $(2+.10\Lambda)^2-1-2\Lambda$
+at $1.88$. If $\Lambda\ge5$, then $p>2.5$ by \eqref{firstfour}
+at $5$. Thus $1.88<\Lambda<5$ and
+\begin{equation}\label{tailLower}
+ p^2>4(1+.05\Lambda)^2\ge3.96+.44\Lambda,\qquad p^2>4.78 .
+\end{equation}
+The tangent is taken at $2$.
+
+
+Let $Y_3$ be the positive test on $x^\perp$ with eigenvalues
+$s_2/T,s_3/T,s_4/T$ on the next three eigenvectors and zero elsewhere.
+Then $\|Y_3\|_F=1$, $\tr Y_3=\tau$ and
+$\tr(RY_3)>(1+d\Lambda)/T$.
+
+\paragraph{The compression and its trace.}
+If the largest Schmidt weight is at most $.70$, take the averaged
+pivot from Section 2 (the averaging identity uses no upper cutoff).
+Use its isometric coordinates for $x^\perp$ and transport $Y_3$ with it.
+Set $m=m_0$, $\mu=m\xi/2$, $v_0=M/m$. Enlarge $R$ to $\widetilde R$
+by replacing the interior $G^{1/2}QG^{1/2}$ by
+\[
+ G^{1/2}(Z-\mu P_{v_0})G^{1/2}.
+\]
+This adds the positive term from $\lambda^{-1}D\otimes A$,
+whose trace after the congruence is at most $\mu$. For $\xi=0$
+take no addition. Thus $\tr\widetilde R\le1+\mu$.
+
+Compress each arm to the projections of the range of $Y_3$,
+of dimensions at most three and two, respectively.
+In the interior take $\mathbb C^2\otimes B_0$ where $B_0$ is
+spanned by the second-factor slices of the three interior test
+vectors and $M$. There are at most eight such slices.
+Denote the resulting compression by $D_0$. It retains $Y_3$.
+The discarded arm diagonals are positive, and on
+$\mathbb C^2\otimes B_0^\perp$ the interior compression equals
+that of $Z$, which is block-positive. Its trace is nonnegative,
+so $\tr D_0\le1+\mu$.
+
+The compression of $Z$ to $\mathbb C^2\otimes B_0$ has at most
+$\dim B_0-1\le7$ negative eigenvalues. Indeed, any subspace of
+dimension $\dim B_0$ contains a product vector. Projection on the
+first row either has a kernel or identifies the subspace with
+the graph of an endomorphism of $B_0$, which has an eigenvector.
+A rank-one subtraction adds at most one negative eigenvalue,
+and $G^{1/2}$ preserves this subspace and is invertible there.
+Restoring the arms adds at most five by interlacing. Thus $D_0$
+has at most thirteen negative eigenvalues.
+
+Let $P$ project onto the sum of its negative spectral subspace
+and the range of $Y_3$. Then $\operatorname{rank}P\le16$,
+$PY_3=Y_3$ and $\tr(PD_0)\le\tr D_0$. With
+$\alpha=2.36$, $\beta=.16$, expand
+$\|D_0-\alpha Y_3+\beta P\|_F^2\ge0$ to obtain
+\begin{align*}
+ \|\widetilde R\|_F^2&\ge\|D_0\|_F^2\\
+ &>2\alpha[(1+d\Lambda)/T+\beta\tau]
+ -2\beta(1+\mu)-\alpha^2-16\beta^2\\
+ &\ge 4.447296+.472\Lambda-.16mh .
+\end{align*}
+Here the last inequality uses \eqref{secondfour} and $\xi\le h$.
+This step retains the dependence on the sum of the tail weights.
+
+\paragraph{Averaged pivot estimates.}
+For $a\le.20$ use the original coupling bound and
+$z_*=2-1.5h$, since $\sigma(a)\ge1.5$. As in Section 2,
+raising $\xi$ to $h$ and $z$ to $z'$ gives
+$p^2\le h^2/2+9z_*^2/8+4hz_*\le88/19<4.78$.
+
+For $.20\le a\le.64$ apply the two bounds $M,N(\Lambda)$
+of Section 2 with $i=j=1$ to $\|\widetilde R\|_F^2$.
+This is valid for the full squared norm: the arm contribution is
+at most $h^2-\xi^2/2+2c^2$, the interior bound $J_0$ was obtained
+for precisely the enlarged interior by its full squared norm,
+and the coupling has not changed. For $.64\le a\le.70$ use
+$M,N(\Lambda)$ for $p^2$ with $i=2,j=1$ as in Section 2.
+In both ranges take the displayed expression for $J$ there
+including the last summand even at $u=1$.
+
+Here are the rational verification details. For a cell $[l,r]$
+let $m_l$ be an upper bound for $\sqrt{(1-l)/l}$ obtained by
+rounding up. Take $s$ as the lesser endpoint lower bound for
+$\sigma$ (use one on cells containing $1/2$),
+$D=\max(1/2,(1+2l)m_l/(2(1+l)))$ and $P$ as the lesser
+endpoint lower bound for $\gamma$. In the bounds for $\sigma$
+round its subtracted square root up, and for $\gamma$ round
+the numerator down. All square roots in these checks are rounded
+down to multiples of $10^{-6}$ or up by adding $10^{-6}$ to
+this lower bound. Use the respective lines
+\[
+ \ell(t)=4.447296+.472t-.16m_lh,\qquad
+ \ell(t)=3.96+.44t .
+\]
+As before, check $N(1.88)-\ell(1.88)$ and $M-\ell(t_*)$
+at their quadratic maxima on $0\le h\le2/s$.
+For the first range use cells of length $.001$ and the following
+piecewise constant $u$ in order:
+\[
+\begin{array}{c|ccccccccc}
+\text{left endpoint of group}&.20&.33&.355&.375&.395&.425&.455&.50&.55\\
+u&1&.9&.8&.7&.6&.5&.3&.1&0
+\end{array}
+\]
+Both maxima are below $-.01$. In the second range use cells
+of length $.01$ and $u=0$; both maxima are below $-.05$.
+These contradictions exclude all averaged pivots.
+
+\paragraph{Dominant pivot.}
+For $.70\le a\le.91$ use the dominant bound of Section 2 on
+cells of length $.001$. Take $\eta=1-\sqrt{1-l}$ rounding the
+root up as above, and
+\[
+ H=\tfrac12+\tfrac12
+ \left(1-\frac{8\sqrt{1-r}}{rj(1+i)}\right)_+^2,
+\]
+rounding the root down. Indeed raising $\xi$ to $h$ in $4hz/j$
+pays $4h\sqrt{1-a}(h-\xi)/(aj)$; maximizing the residual
+quadratic in $h-\xi$ gives this $H$. Use the choices
+\[
+\begin{array}{c|ccccc}
+\text{left endpoint of group}&.70&.75&.81&.87&.90\\
+i&1.5&2&3.25&4.5&5.25\\
+j&1.4&1.2&1&1&1
+\end{array}
+\]
+All quadratic maxima on $[0,1/\eta]$ are below $4.78$.
+
+Finally for $a>.91$ use the dominant interior bound instead of
+$z^2$ in \eqref{cost}. With $v_*=1-.70h$ we have
+\[
+ \frac{191}{182}v_*^2+4hv_*/.91<1.885
+\]
+by the quadratic maximum, using the original coupling bound
+$4hz\le4hv_*/.91$ and $f(A,B)\le A+B$ in the outer estimate.
+Hence $1.885$ replaces $1.95$.
+If $c\le\xi/2$ then $p^2\le h^2+1.885<4.78$. Otherwise
+\eqref{cancel} implies $h<1$. If $2c^2\le h^2-\xi^2/2$,
+then $p^2\le2h^2+1.885$. In the remaining case
+$p^2\le(x_*+h)^2+1.885$. For $\Lambda\ge100/27$ this implies
+$x_*>.75$ by \eqref{tailLower}. Hence the product maximum bound
+of Section 6 again gives $2bx_*\ge(\Lambda-100/27)_+$,
+using $2(.75)(.27)>1.27(.315)$. Below $100/27$ this is automatic.
+With $L=\min(\Lambda,100/27)$ we conclude
+\[
+ p^2\le1.885+(1+L/4)^2<4(1+.05L)^2
+\]
+by checking the concave difference at $1.88$ and $100/27$.
+This contradicts \eqref{tailLower} and finishes the proof.
+\end{proof}
+
+\paragraph{Consequence in arbitrary dimensions.}
+Let $mn\ge4$. For any four ordered nonnegative deficits
+$s_1\le1$, $s_1\ge s_2\ge s_3\ge s_4\ge0$ satisfying
+$s_2^2+s_3^2+s_4^2\le1/4$, absolute PPT and absolute separability
+are equivalent for $I-\sum_{i=1}^4s_iP_{x_i}$ in
+$\mathbb C^m\otimes\mathbb C^n$, with the $x_i$ orthonormal.
+Indeed Theorem~\ref{main} applies when both local dimensions
+are at least four. When the smaller dimension is three apply
+Theorem~\ref{four}, swapping factors if needed. For smaller
+dimension two use Johnston's qubit--qudit theorem, and dimension
+one is immediate.
+
+\section{A sufficient condition involving only the deficits}
+For any $k\le mn$ with $T\le1/2$, it suffices for absolute separability that
+\[
+ s_1\le (1+\sqrt{1-T^2})/2 .
+\]
+Indeed this implies \eqref{star}. For a unit pure test with largest
+squared Schmidt coefficient $a$, the top eigenvalue after partial
+transpose is $a$ and the remaining positive eigenvalues have squared
+sum at most $1-a^2$. A sharper bound is $1-a$: writing the remaining
+squared Schmidt coefficients as $b_i$, the sum is
+$a(1-a)+\sum_i b_i^2+\sum_{i<j}b_ib_j\le 1-a$.
+Thus the pairing of the deficits with the partial transpose is at most
+$s_1a+T\sqrt{1-a}$. Replacing $s_1$ by $s_*=(1+\sqrt{1-T^2})/2$
+bounds this by $s_*+T^2/(4s_*)=1$. This proves APPT by rearrangement.
+Apply Theorem~\ref{main}.
+
+In particular, in dimension $3\otimes3$ take the four deficits
+$(.93,.28,.28,.28)$. Here $T^2=.2352<4(.93)(.07)$.
+Here $k=4>3$. The mean of the eight
+largest unnormalized eigenvalues is $.895$ and their squared deviation
+sum is $.147$, exceeding $.895^2/9$. Hence this example also lies
+outside the sufficient condition of the next theorem.
+The same phenomenon occurs in $4\otimes4$ with deficits
+$(.93,.24,.24,.24,.24)$. Here $T^2=.2304$, the mean is $.936$
+and the tail sum of squares about that mean is $.16896$.
+Both examples lie outside the Gurvits--Barnum ball even after
+optimizing the overall scale. Indeed for their operators $Y$
+one has $(mn-1)\tr(Y^2)>(\tr Y)^2$, by direct substitution.
+
+\section{An unrestricted spectrum}
+
+\begin{theorem}
+Let $p_1\le\cdots\le p_N$ be the spectrum of a bipartite state,
+$N>1$, $q=(1-p_1)/(N-1)$. In all finite dimensions APPT
+implies AS if $\sum_{j=2}^N(p_j-q)^2\le q^2/9$.
+\end{theorem}
+\begin{proof}
+Scale the state by $1/q$ and use $s_j=1-p_j/q$.
+Here $0\le s_1\le1$ but later weights can have either sign.
+Set $T=(\sum_{j=2}^N s_j^2)^{1/2}\le1/3$.
+
+\paragraph{Full norm on a hyperplane.}
+Under the trace-one hyperplane hypotheses of Lemma~\ref{loc}
+we claim $\|R\|_F\le3$ if the largest Schmidt weight is at
+most $.93$. If all weights are at most $.60$, take the selected
+averaged pivot and set $m=m_0\ge.8$, $s=1+(m-1)^2/2$.
+Since $D\otimes A$ is separable and $Z$ is block-positive,
+$\tr(ZY)\ge-\lambda m^2 z$. Hence
+$\|Q\|_F^2\le z^2+m\xi z+(m\xi)^2$. As $m^2>1/2$,
+we may raise $\xi$ to $h$ in this bound combined with the arm
+correction $-\xi^2/2$. Using $z+sh\le z'+sh\le2$ we get
+\[
+ \|R\|_F^2\le(.5+m^2)h^2+(1+1/(2m^2))z^2+(4+m)hz
+ \le\tfrac94(z+sh)^2\le9 .
+\]
+To verify the middle inequality multiply the difference by four.
+The result is
+\[
+ (5-2/m^2)z^2+(9s^2-2-4m^2)h^2-(16+4m-18s)hz .
+\]
+For $m\ge2$ all three coefficients are positive, as is seen
+by expanding in $m-2$. On $[.8,2]$ the first coefficient is
+positive and the negative discriminant times $m^2$ is
+\[
+ D(m)=-146+216m+96m^2+16m^3-330m^4+216m^5-36m^6.
+\]
+For $[l,r]=[.8,1.5]$ and $[1.5,2]$ respectively the coefficients
+of $(1+t)^6D((l+rt)/(1+t))$ in ascending order are
+\begin{gather*}
+ (22.605696,202.88256,553.776,629.392,300.495,56.4,7.5625),\\
+ (7.5625,37.5,141.375,400,618,456,126).
+\end{gather*}
+They are all positive, proving the bound including the endpoints.
+
+For larger weights take the dominant pivot. Since
+$\tr(GY)\le\sqrt{1-a}\,h$, the triangle inequality on the interior gives
+\[
+ \|R\|_F^2\le h^2/2+\frac{.5d^2}{a(1-a)}+\frac{4hd}{a}
+ +\left(\sqrt{(1+a)/(2a)}\,d+\sqrt{1-a}\,h\right)^2
+\]
+for $.60\le a\le.93$. Here raising $\xi$ to $h$ in the bound
+on $4hz$ compensates for the arm correction since
+$4\sqrt{1-a}\ge a$. On $[l,r]$ replace $d$ by $v=1-\eta h$,
+$a(1-a)$ by $r(1-r)$, $4/a$ by $4/l$ and the two square roots by
+$G_0,H_0$. The quadratic on $0\le h\le\min(2,1/\eta)$ has the
+following bounds by endpoints and vertex:
+\[
+\begin{array}{cc|ccc|c}
+ l&r&\eta&G_0&H_0&\text{upper bound}\\\hline
+ .60&.72&.367&1.155&.633&8.34\\
+ .72&.85&.47&1.094&.530&5.85\\
+ .85&.93&.61&1.05&.39&8.79
+\end{array}
+\]
+All are below $9$. For $a>.93$ put $v=1-.735h\ge d\ge0$.
+Retaining the actual arm coupling and dropping the arm correction gives
+\[
+ \|R\|_F^2\le h^2+2c^2+4hv/.93+(1.02v+.265h)^2
+ \le h^2+2c^2+2
+\]
+by the quadratic maximum on $[0,1/.735]$.
+
+\paragraph{Localization and comparison.}
+Use the strict separator and notation of Section 4, including
+the perturbation ensuring $a<1$. Now $\delta<T\,r$ by
+Cauchy--Schwarz on the full tail and $s_1\le1$.
+Thus $r/\delta>3$ and $\Lambda\ge((r/\delta)^2-1)/2>4$.
+Apply the preceding bounds to $R/\delta$ to get $a>.93$,
+$h\le1/.735$ and $h^2+2c^2+2>9$.
+This forces $c>h/2$. By \eqref{cancel} and the product estimate,
+$h<1$ and $(c-h/2)^2+2b(c-h/2)\le\Lambda(1-h)$.
+Thus $c>\sqrt{3.5-h^2/2}>1.73$ and
+$(c-h/2)^2\ge(\sqrt{3.5-h^2/2}-h/2)^2\ge3.5-2.13h$. If $W_{00,00}\le1/1.28$, then
+\[
+ b\ge S/m_0\ge[\Lambda-(1+\Lambda)/1.28]/.275
+\]
+since $m_0<.275$. But the left side of the preceding quadratic
+inequality is at least
+\[
+ 3.5-2.13h+2.46[\Lambda-(1+\Lambda)/1.28]/.275
+ >\Lambda(1-h).
+\]
+The last difference is increasing in $h$ and already positive at
+$h=0,\Lambda=4$, with positive slope in $\Lambda$.
+Thus the maximum product expectation exceeds $1/1.28$.
+Rescale to product maximum one.
+
+Use Section 3 up to, but not including, its joint estimate.
+The full norm satisfies $\|Q_0\|_F\le\tr Z_0+wh\le\Delta+.06h$
+by the dual ball on $Z_0$ and the added block-positive term.
+Hence
+\[
+ \|E\|_F^2\le h^2+(\Delta+.06h)^2+
+ 4h[(1+y/2)\Delta-(.47+.50y)h].
+\]
+Rotate the normalized $00+B$ to $00$ in their plane by a unitary
+$V$ fixing the complement. Then $\|V-I\|_{\op}\le b$ and only
+$P_C^\Gamma$ in $J$ is affected. Consequently
+\[
+ \|VWV^*-(P_{00+C}^\Gamma+b^2P_{00})\|_F
+ \le \|E\|_F+2bc^2\le\|E\|_F+.53(\Delta-.47h).
+\]
+The comparison matrix has top eigenvalue $1+b^2$, and its
+remaining eigenvalues are unchanged from $P_{00+C}^\Gamma$.
+The ordered eigenvalue lists differ in Euclidean norm by at most
+the displayed Frobenius distance by trace rearrangement.
+Apply this bound only to the tail, keeping the leading estimate
+above. APPT tested at $00+C$ gives
+\[
+ \sum_j s_j\lambda_j(W)\le1+b^2+c^2+
+ .28(\Delta-.4h)+\tfrac13[\|E\|_F+.53(\Delta-.47h)]\le\tr W .
+\]
+For the last step $\Delta=0$ is immediate. Otherwise put
+$X=h/\Delta$ and check
+\[
+ \tfrac19[X^2+(1+.06X)^2+4X(1+y/2-(.47+.50y)X)]
+ \le[.72+.112X-\tfrac{.53}{3}(1-.47X)]^2 .
+\]
+Again use affinity in $y$ and the negative discriminants of
+the two endpoint quadratics (right minus left, leading coefficients
+positive). This contradicts strict separation.
+\end{proof}
+
+\section*{Conclusion}
+The four-deficit theorem follows by combining the general estimate
+with a trace bound specific to the three remaining test directions.
+For more deficits, the number of directions retained by the compression
+in Section 7 grows. The argument leaves open whether the bound
+$T\le1/2$ suffices for arbitrary $k$ in all dimensions.
+
+\paragraph{Verification.}
+The accompanying Python program \texttt{verify.py} checks the scalar
+bounds using rational arithmetic and integer square roots. Its interval
+checks maximize quadratic polynomials, including their interior vertices.
+The operator inequalities are proved in the text.
+
+\paragraph{Acknowledgment.}
+OpenAI Codex assisted with algebraic verification and manuscript preparation.
+\begin{thebibliography}{9}
+\bibitem{gb} L. Gurvits and H. Barnum,
+Largest separable balls around the maximally mixed bipartite quantum state,
+\href{https://doi.org/10.1103/PhysRevA.66.062311}{Phys. Rev. A \textbf{66}, 062311 (2002)}.
+\bibitem{hil} R. Hildebrand,
+PPT from spectra, \href{https://arxiv.org/abs/quant-ph/0502170}{arXiv:quant-ph/0502170}.
+\bibitem{john} N. Johnston,
+Separability from spectrum for qubit-qudit states,
+\href{https://doi.org/10.1103/PhysRevA.88.062330}{Phys. Rev. A \textbf{88}, 062330 (2013)}.
+\bibitem{spc} Y. Su, S. Peng and L. Chen,
+Absolute separability with two exceptional eigenvalues and stability under spectral perturbations,
+\href{https://doi.org/10.5281/zenodo.25825657}{Zenodo, doi:10.5281/zenodo.25825657}.
+\end{thebibliography}
+\end{document}
