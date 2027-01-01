@@ -46,4 +46,4 @@ The [two-exceptional-eigenvalue preprint](https://doi.org/10.5281/zenodo.2582565
 
 [Research note and source](one-sided-spectral-reduction/README.md) · [PDF](one-sided-spectral-reduction/note.pdf)
 
-Yuqiao Su's companion note develops one-sided dimension bounds for AS and APPT with arbitrary spectral deficits. For three deficits in qutrit systems it reduces the test to $3\otimes4$; it does not assert the reduction for unrestricted spectra. Lean 4 formalization is planned.
+Yuqiao Su's companion note develops one-sided dimension bounds for AS and APPT with arbitrary spectral deficits. For three deficits in qutrit systems it reduces the test to $3\otimes4$; it does not assert the reduction for unrestricted spectra. [Lean 4 source and verification](one-sided-spectral-reduction/one-sided-spectral-reduction-lean-20270101.zip) are available. The general reduction is formally verified conditional on the cited bounded Schmidt rank theorem; the explicit three-deficit qutrit compression obstruction is verified without that premise.

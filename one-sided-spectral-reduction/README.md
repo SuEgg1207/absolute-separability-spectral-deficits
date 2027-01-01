@@ -2,7 +2,7 @@
 
 **Author:** Yuqiao Su (SuEgg1207).
 
-Yuqiao Su initiated and directed the research. OpenAI Codex assisted with mathematical development, algebraic verification, and manuscript preparation. This research note has not been peer reviewed or formalized in Lean. Lean 4 formalization is planned.
+Yuqiao Su initiated and directed the research. OpenAI Codex assisted with mathematical development, algebraic verification, and manuscript preparation. This research note has not been peer reviewed. OpenAI Dot assisted with the Lean 4 formalization described below.
 
 [Research note (PDF)](note.pdf) · [LaTeX source](note.tex)
 
@@ -43,5 +43,23 @@ pdflatex -interaction=nonstopmode -halt-on-error note.tex
 pdflatex -interaction=nonstopmode -halt-on-error note.tex
 ```
 
+## Lean 4 verification
 
+[Download the source package, reproduction instructions and kernel audit](one-sided-spectral-reduction-lean-20270101.zip) (2027-01-01).
 
+All nine new Lean modules compiled and were rechecked in dependency order using Lean 4.36.0 and pinning mathlib v4.36.0. The audited declarations have no `sorryAx` or added axioms.
+
+| Declaration | Scope |
+|---|---|
+| `OneSidedReduction.AS_cutoff_iff` | General AS cutoff, conditional on the cited upper-bound theorem |
+| `OneSidedPPT.PPT_cutoff_iff` | General APPT cutoff, same premise |
+| `OneSidedReduction.three_deficits_reduce_to_four` | Three arbitrary deficits on qutrit systems, same premise |
+| `OneSidedReduction.qutrit_cutoff`, `OneSidedReduction.odd_cutoff` | Exact cutoff arithmetic, unconditional |
+| `OneSidedReduction.odd_sharpness` | General odd-dimensional rank-one compression sharpness, conditional on the two external results |
+| `OneSidedReduction.explicit_qutrit_sharpness` | Explicit three-deficit $3\\otimes4$ rank-one compression obstruction, unconditional |
+
+The upper-bound and extremal-space existence parts of the [Cubitt–Montanaro–Winter theorem](https://arxiv.org/abs/0706.0705) are stated as **explicit premises**, `BoundedSliceRank` and `ExtremalRankFamily`, not introduced as axioms. Their original proofs have not yet been formalized here. The result is not an unconditional verification of those external dependencies, not a solution of AS=APPT on $3\\otimes4$, and not a reduction of unrestricted spectra. The sharpness assertion concerns the specified rank-one zero-compression step.
+
+The archive includes the pinned upstream sources and their licenses, build instructions, and actual axiom audit. The recorded check used existing pinned dependencies; the full archive has not yet been cold-built from an empty environment.
+
+SHA-256: `F00128F81F00B216D29936C68DAD1E6F243E937711351FCF6B89E6A526266FDD`.
