@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\C}{\mathbb C}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{One-sided dimension reduction for absolute separability\\
+with spectral deficits}
+\author{Yuqiao Su}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix one local dimension $m$ and lower $k$ eigenvalues of the
+identity by arbitrary amounts in $[0,1]$. We give a bound on the
+other local dimension sufficient to test absolute separability
+or absolute positivity under partial transpose. For fixed $m$ this
+bound grows at most linearly in $k$. For a qutrit the bound is
+$2k-2$, so three deficits reduce to $3\otimes4$.
+For odd $m$ and sufficiently large $k$ the bound is sharp for
+the rank-one zero compression used by the proof.
+\end{abstract}
+\section{The dimension bound}
+For $m,k\ge2$, $mn\ge k$, and $0\le S\le I_k$, let
+$\mathcal U_{m,n}(S)$ mean that
+\[
+ I_{mn}-VSV^*
+\]
+is separable for every isometry $V:\C^k\to\C^m\otimes\C^n$.
+Here separability means membership in the cone of finite sums of
+positive product operators. Define $\mathcal P_{m,n}(S)$ by requiring
+positive partial transpose (PPT) instead. These conditions test the
+entire unitary orbit: its eigenvalues are $1-s_i$ for the eigenvalues
+$s_i$ of $S$, together with $mn-k$ ones. We call the $s_i$ deficits.
+The operators need not be normalized.
+
+The general dimension reduction of \cite{spc,yu} allows either local
+dimension to be truncated at $\lceil k^2/2\rceil$. We use the same
+complementary filters and obtain a different bound by keeping track
+of the opposite dimension. One can use the smaller of the two bounds.
+\begin{theorem}\label{main}
+Put
+\[
+ D_m(k)=\min_{1\le j<\min(m,k)}
+       \max\{(m-j)(k-j),\,jk\},\qquad n'=\min\{n,D_m(k)\}.
+\]
+Then
+\[
+ \mathcal U_{m,n}(S)\iff\mathcal U_{m,n'}(S),
+ \qquad
+ \mathcal P_{m,n}(S)\iff\mathcal P_{m,n'}(S).
+\]
+\end{theorem}
+For $m=3$, choosing $j=1$ gives $2k-2$, and $j\ge2$ cannot
+improve it. Thus for any three deficits and $n\ge4$ it suffices to
+test the corresponding spectrum on $3\otimes4$. For general fixed
+$m$, taking $j=\lfloor m/2\rfloor$ gives
+$D_m(k)\le\lceil m/2\rceil k$ whenever $k>\lfloor m/2\rfloor$.
+
+\begin{proof}
+The implication from larger to smaller follows by embedding each
+smaller isometry locally and compressing the resulting operator back
+to the smaller space. For the converse assume $n>D_m(k)$ and the
+corresponding property for $n-1$. This is well defined since
+$D_m(k)\ge k$. Fix $V$ and form the $m$-by-$k$ slices
+\[
+ A_i=(I_m\otimes\langle i|)V,\qquad A(u)=\sum_{i=1}^n\overline{u_i}A_i.
+\]
+We seek nonzero $u,v$ such that $A(u)^*A(v)=0$.
+If the slices are dependent take $A(u)=0$ and $v=u$.
+Otherwise choose a minimizing $j$. Their span has dimension
+$n>(m-j)(k-j)$. The bounded Schmidt rank theorem \cite{cmw}
+gives a nonzero $A(u)$ of rank $h\le j$: the largest dimension
+of a complex matrix space with all nonzero ranks at least $j+1$
+is $(m-j)(k-j)$. The case $j=1$ is the completely entangled
+subspace bound \cite{par}. Let $Q$ have as columns an orthonormal
+basis of the range of $A(u)$. The condition $Q^*A(v)=0$ imposes
+at most $hk$ homogeneous linear equations on $\bar v$.
+Since $n>jk$, there is a nonzero solution. It gives
+\[
+ V^*(I_m\otimes uv^*)V=A(u)^*A(v)=0 .
+\]
+Normalize $u,v$ and write $M=uv^*$. Below we suppress the first
+identity factor on local operators.
+
+\paragraph{Complementary filters \cite{spc,yu}.} Put $X=VSV^*$.
+If $v$ is proportional to $u$, then $A(u)=0$. Apply the hypothesis
+on $u^\perp$ and restore the missing identity block.
+Otherwise put $H_1=M+M^*$ and $H_2=i(M-M^*)$.
+Each $H$ has extreme eigenvalues $a>0,-b<0$ with
+$ab=1-|\langle u,v\rangle|^2=:\delta$, by taking the determinant
+on their two-dimensional span. Also $V^*HV=0$. Set
+\[
+ D_+=\frac{bI+H}{a+b},\qquad D_-=\frac{aI-H}{a+b},\qquad
+ c_+=\frac b{a+b},\quad c_-=\frac a{a+b}.
+\]
+Both $D_\pm$ are positive and singular. Factor $D_\pm=B_\pm^*B_\pm$
+with $B_\pm:\C^n\to\C^{n-1}$. Since $V^*D_\pm V=c_\pm I_k$,
+the maps $B_\pm V/\sqrt{c_\pm}$ are isometries.
+Apply the smaller-dimensional assertion and pull back by $B_\pm$.
+The sum of the two resulting operators is
+\[
+ \sum_{\pm}\bigl(D_\pm-c_\pm^{-1}D_\pm X D_\pm\bigr)
+ = I-X-HXH/\delta .
+\]
+Both cones are closed under local congruences and addition.
+Averaging over $H_1,H_2$ gives
+$I-X-(MXM^*+M^*XM)/\delta$ in the cone.
+Each of the two correction terms is a positive product operator
+since $X\ge0$ and $M$ is local of rank one. Adding them back proves
+the induction step.
+\end{proof}
+
+\section{Sharpness of the compression step}
+\begin{proposition}
+Suppose $m=2l+1$, $l\ge1$ and $k\ge l(l+1)$. Then
+\[
+ D_m(k)=(l+1)(k-l).
+\]
+At $n=D_m(k)$ there exists an isometry $V$ admitting no nonzero
+rank-one $M$ on the second factor with $V^*(I_m\otimes M)V=0$.
+\end{proposition}
+\begin{proof}
+For $j\le l$ the first expression in the maximum is at least
+$(l+1)(k-l)$, while for $j>l$ the second is larger. Equality
+at $j=l$ follows from $lk\le(l+1)(k-l)$.
+By \cite{cmw} there exists an $n$-dimensional space of $m$-by-$k$
+matrices whose nonzero members all have rank at least $l+1$.
+It has no nonzero common kernel vector: otherwise deleting that
+direction in the domain gives the same dimension in $m$-by-$(k-1)$
+matrices, exceeding the bound $(m-l)(k-1-l)$. If $k-1<l+1$ the
+rank itself already rules this out.
+
+For a basis $B_i$ of the space put $G=\sum_i B_i^*B_i$.
+The common kernel property gives $G>0$. The slices $A_i=B_iG^{-1/2}$
+therefore define an isometry. For nonzero $u,v$, the ranges of
+$A(u)$ and $A(v)$ each have dimension at least $l+1$, so they
+cannot be orthogonal in dimension $2l+1$.
+\end{proof}
+
+\paragraph{An explicit qutrit example.}
+For $m=3$ one can use the antidiagonal construction of \cite{bhat}.
+Take the space of $3$-by-$k$ matrices for which every antidiagonal
+sum vanishes. Its dimension is $3k-(k+2)=2k-2$. For a matrix
+$ab^T$ these sums are the coefficients of the product of the two
+polynomials with coefficient vectors $a,b$. Thus the space has
+no rank-one element. The normalization in the proof above gives
+the claimed isometry, in particular at $k=3,n=4$.
+
+\paragraph{Scope.}
+The obstruction is to a rank-one zero compression on the specified
+factor. The optimal dimension for testing absolute separability
+itself may be smaller. Theorem~\ref{main} preserves the two orbit
+properties separately. It does not establish their equivalence on
+$3\otimes4$ or give a cutoff of four for unrestricted spectra.
+
+\paragraph{Acknowledgment.} Yuqiao Su initiated and directed the research. OpenAI Codex assisted with mathematical development, algebraic verification, and manuscript preparation. Lean 4 formalization is planned.
+
+\begin{thebibliography}{9}
+\bibitem{cmw} T. S. Cubitt, A. Montanaro and A. Winter,
+On the dimension of subspaces with bounded Schmidt rank,
+\href{https://arxiv.org/abs/0706.0705}{arXiv:0706.0705}.
+\bibitem{bhat} B. V. Rajarama Bhat,
+A completely entangled subspace of maximal dimension,
+\href{https://arxiv.org/abs/quant-ph/0409032}{arXiv:quant-ph/0409032}.
+
+\bibitem{par} K. R. Parthasarathy,
+On the maximal dimension of a completely entangled subspace for
+finite level quantum systems,
+\href{https://arxiv.org/abs/quant-ph/0405077}{arXiv:quant-ph/0405077}.
+\bibitem{spc} Y. Su, S. Peng and L. Chen,
+Absolute separability with two exceptional eigenvalues and stability
+under spectral perturbations,
+\href{https://doi.org/10.5281/zenodo.25825657}{Zenodo 25825657}.
+\bibitem{yu} H.-M. Yu,
+Absolute separability with a repeated largest eigenvalue,
+\href{https://github.com/hmyuuu/OP/blob/80d87e8ce0a4979fad283d853683d574389a5cc5/problems/PC-270/proof.md}{Physics Commons PC-270, Theorem 1}.
+\end{thebibliography}
+\end{document}
+
+

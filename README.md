@@ -42,3 +42,8 @@ Section 7 uses 440 intervals for the enlarged operator, 6 for the positive part 
 
 The [two-exceptional-eigenvalue preprint](https://doi.org/10.5281/zenodo.25825657) studies absolute separability and stability under spectral perturbations. The separate [sharp separable remainders](https://github.com/SuEgg1207/sharp-separable-remainders) repository concerns specific partial-transpose boundary configurations.
 
+## One-sided dimension reduction
+
+[Research note and source](one-sided-spectral-reduction/README.md) · [PDF](one-sided-spectral-reduction/note.pdf)
+
+Yuqiao Su's companion note develops one-sided dimension bounds for AS and APPT with arbitrary spectral deficits. For three deficits in qutrit systems it reduces the test to $3\otimes4$; it does not assert the reduction for unrestricted spectra. Lean 4 formalization is planned.
